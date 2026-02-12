@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\StudentController;
+use App\Models\Student;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +15,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [StudentController::class, 'index'])->name('welcome');
+Route::get('/students/create', [StudentController::class, 'create'])->name('student.create');
+Route::post('/students/store', [StudentController::class, 'store'])->name('student.store');
+Route::get('/edit/student/{student}', [StudentController::class, 'edit'])->name('student.edit');
+Route::put('/edit/student/{student}', [StudentController::class, 'update'])->name('student.update');
+Route::delete('/students/{student}', [StudentController::class, 'destroy'])->name('student.destroy');

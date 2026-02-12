@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Database\Seeders\TownSeeder;
+
 
 class DatabaseSeeder extends Seeder
 {

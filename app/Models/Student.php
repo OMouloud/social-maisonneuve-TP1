@@ -7,5 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    use HasFactory;
+    protected $fillable = [
+        'name',
+        'address',
+        'phone',
+        'email',
+        'birth_date',
+        'town_id',
+    ];
+
+    public function town()
+    {
+        return $this->belongsTo(Town::class);
+    }
 }
